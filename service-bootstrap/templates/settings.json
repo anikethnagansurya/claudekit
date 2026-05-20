@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Read(**/*)",
+      "Write(.claude/**/*)",
+      "Write(CLAUDE.md)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": ".claude/scripts/session-start.sh"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "type": "command",
+        "command": ".claude/scripts/session-end.sh"
+      }
+    ]
+  },
+  "_hooks_note": "Windows users: /onboard-platform auto-patches these to session-start.ps1 / session-end.ps1. To patch manually, replace .sh with .ps1 in the hook commands above."
+}
